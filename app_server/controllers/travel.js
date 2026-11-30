@@ -1,15 +1,29 @@
+const tripsEndpoint = 'http://localhost:3000/api/trips';
 
-const fs = require('fs');
+const travel = async (req, res) => {
+    try {
+        const response = await fetch(tripsEndpoint, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
 
-const travel = (req, res) => {
-    const trips = JSON.parse(
-        fs.readFileSync('./data/trips.json', 'utf8')
-    );
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
 
-    res.render('travel', {
-        title: 'Travlr Getaways',
-        trips: trips
-    });
+        const trips = await response.json();
+
+        res.render('travel', {
+            title: 'Travlr Getaways',
+            trips: trips
+        });
+
+    } catch (err) {
+        console.error('Error retrieving trips:', err);
+        res.status(500).send('Unable to retrieve trips.');
+    }
 };
 
 module.exports = {

@@ -4,7 +4,7 @@ const path = require('path');
 const hbs = require('hbs');
 
 // Initialize MongoDB connection
-require('./app_server/models/db');
+require('./app_api/models/db');
 
 const app = express();
 const PORT = 3000;
@@ -25,9 +25,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 const indexRouter = require('./app_server/routes/index');
 const travelRouter = require('./app_server/routes/travel');
 
+const apiRouter = require('./app_api/routes/index');
+
 // Register routes
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
+app.use('/api', apiRouter);
 
 // Start the server
 app.listen(PORT, () => {
