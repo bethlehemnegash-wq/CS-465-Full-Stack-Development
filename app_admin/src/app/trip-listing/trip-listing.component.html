@@ -1,0 +1,11 @@
+<div class="mb-3">
+  <button class="btn btn-primary" (click)="addTrip()">
+    Add Trip
+  </button>
+</div>
+
+<div class="row g-4">
+  <div *ngFor="let trip of trips" class="col-md-4">
+    <app-trip-card [trip]="trip" (tripDeleted)="onTripDeleted($event)"></app-trip-card>
+  </div>
+</div>

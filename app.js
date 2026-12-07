@@ -2,12 +2,23 @@
 const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
+const cors = require('cors');
 
 // Initialize MongoDB connection
 require('./app_api/models/db');
 
 const app = express();
 const PORT = 3000;
+
+// Enable CORS for Angular admin application
+app.use(cors({
+    origin: 'http://localhost:4200',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Configure Handlebars
 app.set('views', path.join(__dirname, 'app_server', 'views'));

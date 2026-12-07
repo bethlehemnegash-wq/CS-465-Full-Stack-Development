@@ -1,0 +1,46 @@
+<div class="col-md-6 mx-auto">
+  <h2 class="text-center mb-4">Edit Trip</h2>
+
+  <form *ngIf="editForm" [formGroup]="editForm"
+        (ngSubmit)="onSubmit()">
+
+    <div class="mb-3"
+         *ngFor="let field of [
+           {key: 'code', label: 'Code'},
+           {key: 'name', label: 'Name'},
+           {key: 'length', label: 'Length'},
+           {key: 'start', label: 'Start Date'},
+           {key: 'resort', label: 'Resort'},
+           {key: 'perPerson', label: 'Per Person'},
+           {key: 'image', label: 'Image Name'},
+           {key: 'description', label: 'Description'}
+         ]">
+
+      <label class="form-label" [attr.for]="field.key">
+        {{ field.label }}
+      </label>
+
+      <input
+        [id]="field.key"
+        [readonly]="field.key === 'code'"
+        [type]="field.key === 'start' ? 'date' : 'text'"
+        [formControlName]="field.key"
+        [placeholder]="field.label"
+        class="form-control"
+        [class.is-invalid]="submitted && f[field.key].invalid">
+
+      <div class="invalid-feedback">
+        {{ field.label }} is required.
+      </div>
+    </div>
+
+    <div *ngIf="message" class="alert alert-danger">
+      {{ message }}
+    </div>
+
+    <button type="submit" class="btn btn-info mb-4">
+      Save
+    </button>
+
+  </form>
+</div>
