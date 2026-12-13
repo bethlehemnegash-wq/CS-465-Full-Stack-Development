@@ -1,8 +1,11 @@
+require('dotenv').config();
 
 const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
 const cors = require('cors');
+const passport = require('passport');
+require('./app_api/config/passport');
 
 // Initialize MongoDB connection
 require('./app_api/models/db');
@@ -31,6 +34,7 @@ hbs.registerPartials(
 
 // Serve static files (CSS, images, JavaScript)
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(passport.initialize());
 
 // Import MVC routes
 const indexRouter = require('./app_server/routes/index');

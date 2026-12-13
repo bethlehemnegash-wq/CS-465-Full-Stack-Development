@@ -1,3 +1,5 @@
+import { inject } from '@angular/core';
+import { AuthenticationService } from '../services/authentication.service';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -14,6 +16,7 @@ import { TripCardComponent } from '../trip-card/trip-card.component';
   providers: [TripDataService]
 })
 export class TripListingComponent implements OnInit {
+  public auth = inject(AuthenticationService);
 
   trips: Trip[] = [];
   message: string = '';

@@ -1,3 +1,5 @@
+import { inject } from '@angular/core';
+import { AuthenticationService } from '../services/authentication.service';
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -12,6 +14,7 @@ import { TripDataService } from '../services/trip-data.service';
   styleUrl: './trip-card.component.css'
 })
 export class TripCardComponent implements OnInit {
+  public auth = inject(AuthenticationService);
 
   @Input() trip!: Trip;
   @Output() tripDeleted = new EventEmitter<string>();

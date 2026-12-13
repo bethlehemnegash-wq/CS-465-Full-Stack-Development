@@ -1,6 +1,20 @@
 <nav class="navbar bg-light mb-4">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/">{{ title }}</a>
+    <a class="navbar-brand" routerLink="/">
+      {{ title }}
+    </a>
+
+    <a *ngIf="!auth.isLoggedIn()"
+       class="btn btn-outline-primary"
+       routerLink="/login">
+      Login
+    </a>
+
+    <button *ngIf="auth.isLoggedIn()"
+            class="btn btn-outline-danger"
+            (click)="logout()">
+      Logout
+    </button>
   </div>
 </nav>
 
