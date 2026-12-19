@@ -1,6 +1,6 @@
 # CS-465-Full-Stack-Development
 CS 465 Full Stack Development – Travlr Getaways Project
-**Bethlehem Negash 
+Bethlehem Negash 
 ## Project Overview
 
 Travlr Getaways is a full stack web application designed to support both customer-facing and administrative operations. The application was developed using the MEAN stack, incorporating MongoDB, Express.js, Angular, and Node.js. Throughout this course, I implemented the frontend, backend, database integration, RESTful API, and authentication features to create a functional and secure application.
