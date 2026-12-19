@@ -1,45 +1,43 @@
 # CS-465-Full-Stack-Development
 CS 465 Full Stack Development – Travlr Getaways Project
 Bethlehem Negash 
-## Project Overview
-
-Travlr Getaways is a full stack web application designed to support both customer-facing and administrative operations. The application was developed using the MEAN stack, incorporating MongoDB, Express.js, Angular, and Node.js. Throughout this course, I implemented the frontend, backend, database integration, RESTful API, and authentication features to create a functional and secure application.
 
 ## Architecture
 
-Throughout this project, I worked with different approaches to frontend development. The customer-facing application used Express.js, HTML, JavaScript, and Handlebars templates to render web pages on the server. The administrative application used Angular to create a single-page application (SPA), allowing administrators to interact with the application without requiring a full page reload. While both approaches communicate with the backend, Angular provides a more dynamic and component-based user experience.
+**Compare and contrast the types of frontend development you used in your full stack project, including Express HTML, JavaScript, and the single-page application (SPA).**
 
-MongoDB was selected as the backend database because its NoSQL document-based structure provides flexibility when storing and managing trip information. Its BSON document format also integrates well with JavaScript and JSON-based applications. Using Mongoose allowed me to establish schemas, validate data, and efficiently manage database operations.
+Throughout this project, I worked with two different approaches to frontend development. The customer-facing application used Express.js, HTML, JavaScript, and Handlebars templates to render web pages on the server. The administrative application used Angular to create a single-page application (SPA), allowing administrators to interact with the application without requiring a full page reload. While both approaches communicate with the backend, Angular provides a more dynamic and component-based experience, whereas Express and Handlebars rely primarily on server-side rendering.
+
+**Why did the backend use a NoSQL MongoDB database?**
+
+MongoDB was used because its document-based structure provides flexibility when storing and managing trip information. Unlike relational databases, MongoDB does not require a rigid table structure. Its BSON document format integrates well with JavaScript and JSON-based applications. Using Mongoose also allowed me to define schemas, validate data, and manage database operations while maintaining consistency.
 
 ## Functionality
 
-JavaScript is a programming language used to implement application logic, while JSON is a lightweight data format used to store and exchange information. JSON connects the frontend and backend by providing a standardized format for transferring trip information through RESTful API requests and responses.
+**How is JSON different from JavaScript and how does JSON tie together the frontend and backend development pieces?**
 
-One significant example of code refactoring was separating the API from the customer-facing application by reorganizing the controllers, routes, and database models. I also replaced static trip data with information retrieved dynamically from MongoDB. These improvements strengthened the separation of concerns and made the application easier to maintain and scale. Reusable UI components, such as Angular trip cards and Handlebars partials, reduced code duplication, improved consistency, and simplified future updates.
+JavaScript is a programming language used to implement application logic, whereas JSON is a lightweight data format used to store and exchange information. Within Travlr Getaways, JSON connects the frontend and backend by providing a standardized format for transferring trip information through RESTful API requests and responses. This allows the Angular administrative application to communicate with the Express backend and display information retrieved from MongoDB.
+
+**Provide instances in the full stack process when you refactored code to improve functionality and efficiencies, and name the benefits that come from reusable user interface (UI) components.**
+
+One significant example of refactoring was separating the API from the customer-facing application by reorganizing the controllers, routes, and database models. I also replaced static trip data with information retrieved dynamically from MongoDB. These changes improved separation of concerns, maintainability, and scalability.
+
+Additionally, reusable UI components, such as Angular trip cards and Handlebars header and footer partials, reduced code duplication and maintained consistency throughout the application. Reusable components also make future modifications more efficient because changes can be implemented in one location rather than across multiple pages.
 
 ## Testing
 
-Testing a full stack application requires understanding how HTTP methods, API endpoints, and security mechanisms work together. GET requests retrieve information, POST requests create records, PUT requests update existing records, and DELETE requests remove records. Each endpoint must be tested to ensure that it returns the appropriate data and HTTP status codes.
+**Methods for request and retrieval necessitate various types of API testing of endpoints, in addition to the difficulties of testing with added layers of security. Explain your understanding of methods, endpoints, and security in a full stack application.**
 
-During development, I used Postman and terminal-based testing to evaluate API responses and database connectivity. Adding authentication introduced another layer of complexity because protected endpoints required valid credentials and JSON Web Tokens (JWTs). Implementing Passport.js and JWT-based authentication helped me understand the importance of validating user identities, restricting unauthorized access, and protecting administrative operations. Testing must account for both successful requests and scenarios involving invalid credentials, missing tokens, or unauthorized access.
+HTTP methods define the operations performed within a full stack application. GET retrieves information, POST creates records, PUT updates existing records, and DELETE removes records. API endpoints provide specific locations where the frontend communicates with the backend to perform these operations.
+
+Throughout development, I used Postman and terminal-based testing to evaluate API responses and database connectivity. Adding security introduced another layer of complexity because protected endpoints require valid authentication tokens. Implementing Passport.js and JSON Web Tokens (JWTs) helped me understand how authentication and authorization protect administrative functionality. Effective testing requires evaluating successful requests alongside unsuccessful scenarios, including invalid credentials, missing tokens, and unauthorized access.
 
 ## Reflection
 
-This course helped me develop a stronger understanding of how individual software components work together within a complete application. Rather than focusing exclusively on programming, I gained practical experience in application architecture, database management, API development, authentication, debugging, version control, and system integration.
+**How has this course helped you in reaching your professional goals? What skills have you learned, developed, or mastered in this course to help you become a more marketable candidate in your career field?**
 
-As a Director of Operations transitioning further into technology and pursuing my Master of Information and Cybersecurity at UC Berkeley, I recognize the value of understanding how applications are built before evaluating how they can be secured. Implementing authentication and protected API endpoints strengthened my interest in security architecture and reinforced the importance of incorporating security throughout the software development lifecycle.
+This course strengthened my understanding of how individual software components work together within a complete application. I gained practical experience in full stack architecture, database management, RESTful API development, authentication, debugging, version control, and system integration.
 
-Completing this project has made me a more well-rounded and marketable candidate by strengthening my ability to approach technical challenges from both an operational and engineering perspective. I am more confident in my ability to develop, troubleshoot, and evaluate full stack applications while considering scalability, maintainability, and security.
+As a Director of Operations preparing to pursue my Master of Information and Cybersecurity at UC Berkeley, I recognize the importance of understanding how applications are built before evaluating how they can be secured. Implementing authentication and protected API endpoints reinforced my interest in security architecture and the importance of incorporating security throughout the software development lifecycle.
 
-## Development Technologies
-
-- MongoDB and Mongoose
-- Express.js
-- Angular
-- Node.js
-- JavaScript and TypeScript
-- HTML, CSS, and Handlebars
-- RESTful APIs
-- Passport.js and JSON Web Tokens
-- Postman
-- Git and GitHub
+My professional background has taught me how to evaluate operational inefficiencies, manage complex systems, and identify areas for improvement. This course has allowed me to build upon those experiences from a technical perspective. Combining my operational leadership experience with software development and cybersecurity knowledge makes me a more versatile and marketable candidate within the technology industry.
